@@ -8,20 +8,39 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from engine.audio.motion_sfx import render
 
+def flyeng_score(timing):
+    values = timing["values"].copy()
+    hits = timing["contacts"]
+    if sorted(values) != [1, 2, 3, 4, 5]:
+        raise ValueError("The five bars require a permutation of 1 through 5")
+    press, resolve, brand = (timing[k] for k in ("press", "resolve", "brand"))
+    if not (150 <= press < resolve < brand <= 670 and brand-resolve >= 60):
+        raise ValueError("Leave time for the code, result and CTA")
+    moments = [press, *hits, resolve]
+    if any(b-a < 24 for a,b in zip(moments,moments[1:])):
+        raise ValueError("Allow at least 24 frames per movement")
+    moves = []
+    for last in range(len(values)-1, 0, -1):
+        for i in range(last):
+            if values[i] > values[i+1]:
+                moves.append((i-1.5)/2)
+                values[i],values[i+1] = values[i+1],values[i]
+    if len(moves) != len(hits):
+        raise ValueError(f"Expected {len(moves)} contacts, got {len(hits)}")
+    score = [(0,"land",-4,0), (17,"snap",-9,.3),(90,"sweep",-6,-.8),
+             *[(f,"tick",-12,(f-130)/36) for f in (110,116,120,127,132,141)],
+             (press,"press",-3,.26),(press+15,"sweep",-9,.7)]
+    for i,(f,pan) in enumerate(zip(hits,moves)):
+        score.extend([(f-11,"sweep",-14,pan),(f,"land" if i in (0,6) else "pop",-6,pan),
+                      (f+2,"tick",-11,pan)])
+    return score+[(resolve,"lock",-5,0),(brand,"sweep",-6,-.9),
+                  (brand+8,"land",-5,0),(brand+21,"lock",-9,.2)]
+
+
+TIMING = json.loads(Path(__file__).with_name("flyeng.json").read_text())
 # Frame, action, relative dB, pan (direction for sweeps).
 SCORES = {
-    "flyeng": [
-        (0,"land",-3,0),(12,"snap",-8,.12),(51,"sweep",-6,-.8),
-        (78,"press",-5,.22),(105,"sweep",-7,-.8),
-        (112,"paper",-7,-.35),(120,"paper",-8,0),(128,"paper",-7,.35),
-        (184,"press",-5,.28),(211,"snap",-6,0),(238,"press",-5,-.4),
-        (264,"land",-4,0),(318,"press",-5,.22),(344,"sweep",-8,.75),
-        *[(f,"tick",-10,(f-355)/38) for f in (346,350,353,359,362,366)],
-        (371,"lock",-4,0),(398,"press",-6,.3),(424,"land",-5,0),(451,"snap",-6,-.4),
-        (478,"sweep",-6,-.8),*[(f,"tick",-9,(f-514)/48) for f in range(484,551,6)],
-        (552,"lock",-6,0),(583,"sweep",-7,.8),(593,"paper",-6,-.2),(601,"paper",-7,.2),
-        (636,"land",-4,0),(651,"lock",-7,0),(691,"press",-5,.45),(709,"sweep",-9,-.8)],
-
+    "flyeng": flyeng_score(TIMING),
     "cinema": [
         (0,"land",-4,0),(14,"snap",-8,.18),(27,"lock",-9,-.2),
         (108,"sweep",-6,-.9),(118,"press",-6,0),(133,"tick",-8,-.5),

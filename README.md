@@ -26,7 +26,7 @@
 
 **[Watch the MP4 with sound](https://github.com/nikhiljangid120/nj-studio/raw/refs/heads/main/examples/flyeng/launch.mp4)** · [Remotion source](examples/hello-short/flyeng.tsx) · [Interactive tour](examples/flyeng/)
 
-A 12-second vertical edit with perspective card moves, a Runforge walkthrough and animated sorting bars. The GIF is silent. The video includes stereo effects generated from code. Run `npm run flyeng` in `examples/hello-short` after `npm ci`.
+How many swaps does it take to sort five bars? Follow one input from a reconstructed Runforge panel to an animated bubble sort in 12 seconds. The GIF is silent. The video includes stereo effects generated from code. Preview eight key frames with `npm run flyeng:board` or render with `npm run flyeng` in `examples/hello-short` after `npm ci`.
 
 ## Why NJ Studio?
 

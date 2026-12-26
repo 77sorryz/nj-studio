@@ -2,7 +2,11 @@
 
 [Download the 12-second film with sound](https://github.com/nikhiljangid120/nj-studio/raw/refs/heads/main/examples/flyeng/launch.mp4)
 
-From examples/hello-short, run `npm ci` and `npm run flyeng`. This uses the captured screens here, reconstructed pointer actions and illustrative Python output. No backend runs during the film. Edit flyeng.tsx for the shots and the flyeng cue list in sound.py for the stereo effects.
+From examples/hello-short, run `npm ci`. Use `npm run flyeng:board` for an eight-frame layout check in out/flyeng-board.png. Run `npm run flyeng` to export the full 720 frames with stereo cues. The first run may download Chromium. Set NJ_STUDIO_BROWSER to the absolute path of a compatible Chrome executable to reuse an existing installation.
+
+The film reconstructs a code panel and animates an adjacent-swap bubble sort. It does not run a backend. The interactive tour below uses actual site captures.
+
+Edit flyeng.json for the five values, contact frames and major cuts. The animation and score both read this file. Keep one contact per swap and allow at least 24 frames between contacts. The counter records swaps, not comparisons. Run `python -m pytest tests/test_flyeng.py` from the repository root before rendering. For a different number of swaps, also adapt the seven-contact test and preview positions.
 
 ## Interactive tour
 
