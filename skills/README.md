@@ -2,7 +2,7 @@
 
 [Cinema cuts](nj-cinema-cuts/SKILL.md) covers comparison hooks, map reveals, presenter layering and impact timing.
 
-13 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
+14 original, first-party agent skills written directly for the **NJ Studio** engine (`engine/`). Drop any folder into your coding agent's skills directory to teach it how to drive NJ Studio end to end.
 
 | # | Skill | Purpose |
 |---|---|---|
@@ -19,3 +19,4 @@
 | 11 | [`nj-cinema-cuts`](nj-cinema-cuts/SKILL.md) | Comparison films, presenter layering and timed sound effects |
 | 12 | [`nj-product-tour`](nj-product-tour/SKILL.md) | Interactive screen tours |
 | 13 | [`nj-transition-direction`](nj-transition-direction/SKILL.md) | Transition selection and timing |
+| 14 | [nj-particle-film](nj-particle-film/SKILL.md) | GPU particle films and timed effects |

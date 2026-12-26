@@ -73,14 +73,14 @@ SCORES = {
 }
 
 
-def design(path, score="showreel"):
-    render(path, SCORES[score], 720)
+def design(path, score="showreel", frames=720):
+    render(path, SCORES[score], frames)
 
 
-def master(source, target, score="showreel"):
+def master(source, target, score="showreel", frames=720):
     with tempfile.TemporaryDirectory() as folder:
         wav = Path(folder) / "effects.wav"
-        design(wav, score)
+        design(wav, score, frames)
         filt = "loudnorm=I=-14:TP=-3.2:LRA=8"
         result = subprocess.run(["ffmpeg", "-i", str(wav), "-af", filt+":print_format=json",
                                  "-f", "null", "-"], capture_output=True, text=True, check=True)

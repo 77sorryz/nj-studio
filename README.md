@@ -7,18 +7,24 @@
 <a href="examples/alloy/"><img src="examples/alloy/alloy.gif" width="24%" alt="Alloy metallic ribbon loop"></a>
 <a href="examples/hello-short/"><img src="examples/hello-short/cinema.gif" width="72%" alt="Cinema timeline, route and kinetic type"></a>
 
-[Render Alloy](examples/alloy/) · [Render Cinema](examples/hello-short/) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
+[**100+ celebration**](examples/century/) · [Render Alloy](examples/alloy/) · [Render Cinema](examples/hello-short/) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
 
 [![CI](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Skills](https://img.shields.io/badge/agent_skills-13-purple.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/agent_skills-14-purple.svg)](skills/README.md)
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ---
+
+## Century · 100+ followers
+
+[![Particle reveal and camera flight](examples/century/preview.gif)](examples/century/)
+
+[Render the film with sound](examples/century/) · [Adapt the milestone](skills/nj-particle-film/SKILL.md)
 
 ## Flyeng Career launch film
 
@@ -36,7 +42,7 @@ Use the same timing across animation, sound and captions.
 - **Broadcast audio pipeline** · TTS normalization, voice cleanup chain, micro-foley spotting, sidechain ducking, and two-pass EBU R128 mastering (`-14 LUFS`, `-1.5 dBTP`).
 - **Word-locked captions** · Aligns canonical ground-truth scripts to Whisper timestamps so spelling, numbers, and spacing stay crisp.
 - **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` → browser-safe `.webm`/`.mp4` caching.
-- **13 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
+- **14 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
 
 ## Architecture
 
@@ -70,6 +76,7 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-render-qa`](skills/nj-render-qa/SKILL.md) | `render_cli.py` and sync, loudness, black-frame, and caption QA checklist |
 | [`nj-cinema-cuts`](skills/nj-cinema-cuts/SKILL.md) | Three-way visual comparisons, presenter layers and timed foley |
 | [`nj-product-tour`](skills/nj-product-tour/SKILL.md) | Build a clickable offline walkthrough |
+| [`nj-particle-film`](skills/nj-particle-film/SKILL.md) | Particle lettering and camera choreography |
 | [`nj-transition-direction`](skills/nj-transition-direction/SKILL.md) | Choose and time camera cuts |
 
 ## Quick Start
@@ -133,7 +140,7 @@ nj-studio/
 │   ├── video/        # Subject matte helpers
 │   └── render_cli.py # CLI entry point
 ├── examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
-├── skills/           # 13 original NJ Studio agent skills
+├── skills/           # 14 original NJ Studio agent skills
 ├── assets/           # Local CC0 / licensed media (gitignored)
 ├── .github/          # CI workflow, issue & PR templates
 ├── CHANGELOG.md
