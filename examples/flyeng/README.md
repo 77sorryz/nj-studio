@@ -6,7 +6,7 @@ From examples/hello-short, run `npm ci`. Use `npm run flyeng:board` for an eight
 
 The film reconstructs a code panel and animates an adjacent-swap bubble sort. It does not run a backend. The interactive tour below uses actual site captures.
 
-Edit flyeng.json for the five values, contact frames and major cuts. The animation and score both read this file. Keep one contact per swap and allow at least 24 frames between contacts. The counter records swaps, not comparisons. Run `python -m pytest tests/test_flyeng.py` from the repository root before rendering. For a different number of swaps, also adapt the seven-contact test and preview positions.
+Edit flyeng.json for the five values, contact frames and major cuts. The animation and score both read this file. Keep one contact per swap and allow at least 24 frames between contacts. Highlighted keys identify the active pair. The display shows the inverted pair before contact and its corrected order after landing. The counter records swaps only. Finish.tsx provides masked lettering and the key surfaces. The keycap effect uses a damped strike and delayed release, panned to the moving pair. Run `python -m pytest tests/test_flyeng.py` from the repository root before rendering. For a different number of swaps, also adapt the seven-contact test and preview positions.
 
 ## Interactive tour
 

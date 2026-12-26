@@ -6,7 +6,7 @@ import sys
 import wave
 
 RATE = 48000
-KINDS = {"sweep": .42, "snap": .15, "press": .12, "land": .54,
+KINDS = {"keycap": .19, "sweep": .42, "snap": .15, "press": .12, "land": .54,
          "paper": .31, "pop": .23, "lock": .32, "tick": .065}
 
 
@@ -45,6 +45,13 @@ def render(path, cues, frames, fps=60, seed=0):
             elif kind == "land":
                 body = sine(6.283*(54*variant*t + 2.3*(1-exp(-62*t))))
                 value = (body+.24*sine(6.283*119*variant*t))*exp(-9*t)+air*exp(-76*t)
+            elif kind == "keycap":
+                # Two damped, inharmonic resonances and the quieter return of the switch.
+                strike = .48*air + .52*sine(math.tau*348*variant*t)
+                value = strike*exp(-73*t) + .21*sine(math.tau*921*variant*t)*exp(-42*t)
+                release = t-.044*variant
+                if release > 0:
+                    value += (.29*air+.14*sine(math.tau*613*release))*exp(-95*release)
             elif kind == "paper":
                 value = air*(.26+.74*sine(49*t+2*sine(t*83))**4)*exp(-8*t)
             elif kind == "pop":

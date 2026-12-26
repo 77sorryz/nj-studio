@@ -25,3 +25,17 @@ def test_swap_score():
 def test_reject_bad_timing(override):
     with pytest.raises(ValueError):
         sound.flyeng_score({**sound.TIMING, **override})
+
+
+def test_keycap_timing_and_pan(tmp_path):
+    import array
+    import wave
+    out = tmp_path / "click.wav"
+    sound.render(out, [(12,"keycap",-6,.55)], 30)
+    with wave.open(str(out)) as wav:
+        assert wav.getframerate() == 48000
+        samples = array.array("h", wav.readframes(wav.getnframes()))
+    start = 12*800*2
+    assert not any(samples[:start])
+    assert any(samples[start:start+480])
+    assert sum(x*x for x in samples[1::2]) > sum(x*x for x in samples[::2])

@@ -29,10 +29,10 @@ def flyeng_score(timing):
         raise ValueError(f"Expected {len(moves)} contacts, got {len(hits)}")
     score = [(0,"land",-4,0), (17,"snap",-9,.3),(90,"sweep",-6,-.8),
              *[(f,"tick",-12,(f-130)/36) for f in (110,116,120,127,132,141)],
-             (press,"press",-3,.26),(press+15,"sweep",-9,.7)]
+             (press,"keycap",-3,.26),(press+15,"sweep",-9,.7)]
     for i,(f,pan) in enumerate(zip(hits,moves)):
         score.extend([(f-11,"sweep",-14,pan),(f,"land" if i in (0,6) else "pop",-6,pan),
-                      (f+2,"tick",-11,pan)])
+                      (f,"keycap",-9,pan-.12),(f+3,"keycap",-16,pan+.12)])
     return score+[(resolve,"lock",-5,0),(brand,"sweep",-6,-.9),
                   (brand+8,"land",-5,0),(brand+21,"lock",-9,.2)]
 
