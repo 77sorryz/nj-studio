@@ -1,3 +1,19 @@
+# Splice
+
+Render a 10-second vertical motion study at 1080 × 1920 and 60 fps. All artwork and foley are procedural. No footage, audio downloads or API keys required.
+
+From this folder use Node 22, Python 3.10+, FFmpeg and ffprobe. Remotion may fetch its browser on first use.
+
+~~~sh
+npm ci
+npm run check
+npm run splice
+~~~
+
+Open **out/splice.mp4**. To render only the silent video, run `npx remotion render splice.tsx Splice out/splice-raw.mp4 --muted`.
+
+Change the four arrival frames in [splice.json](splice.json). Keep them more than 90 frames apart. Keep the last click at or before frame 514 so the shape and pointer can return to their starting positions. The return starts at frame 540 in [splice.tsx](splice.tsx). [splice.py](splice.py) uses the same beats for stereo foley.
+
 # Cinema cuts
 
 ![Signal, Atlas and Type in motion](cinema.gif)

@@ -4,15 +4,16 @@
 
 **Build vertical videos with frame-driven animation, timed sound and word-aligned captions.**
 
-<a href="examples/alloy/"><img src="examples/alloy/alloy.gif" width="24%" alt="Alloy metallic ribbon loop"></a>
-<a href="examples/hello-short/"><img src="examples/hello-short/cinema.gif" width="72%" alt="Cinema timeline, route and kinetic type"></a>
+[![Splice. A cursor records a waveform, slices it and folds it into a loop.](examples/hello-short/splice.gif)](examples/hello-short/#splice)
+
+[**Render the 10-second demo**](examples/hello-short/#splice) � [Interaction timing](skills/nj-interaction-timing/SKILL.md)
 
 [**100+ celebration**](examples/century/) · [Render Alloy](examples/alloy/) · [Render Cinema](examples/hello-short/) · [Open Cut desk](examples/hello-short/DESK.md) · [Direct a short](skills/nj-cinema-cuts/SKILL.md)
 
 [![CI](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Skills](https://img.shields.io/badge/agent_skills-14-purple.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/agent_skills-15-purple.svg)](skills/README.md)
 
 [Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
@@ -42,7 +43,7 @@ Use the same timing across animation, sound and captions.
 - **Broadcast audio pipeline** · TTS normalization, voice cleanup chain, micro-foley spotting, sidechain ducking, and two-pass EBU R128 mastering (`-14 LUFS`, `-1.5 dBTP`).
 - **Word-locked captions** · Aligns canonical ground-truth scripts to Whisper timestamps so spelling, numbers, and spacing stay crisp.
 - **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` → browser-safe `.webm`/`.mp4` caching.
-- **14 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
+- **15 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
 
 ## Architecture
 
@@ -78,6 +79,7 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-product-tour`](skills/nj-product-tour/SKILL.md) | Build a clickable offline walkthrough |
 | [`nj-particle-film`](skills/nj-particle-film/SKILL.md) | Particle lettering and camera choreography |
 | [`nj-transition-direction`](skills/nj-transition-direction/SKILL.md) | Choose and time camera cuts |
+| [nj-interaction-timing](skills/nj-interaction-timing/SKILL.md) | Coordinate cursor motion, camera transforms and sound |
 
 ## Quick Start
 
@@ -89,10 +91,11 @@ Use Node 22, Python 3.10+, FFmpeg and ffprobe. The first render may download a b
 git clone https://github.com/nikhiljangid120/nj-studio.git
 cd nj-studio/examples/hello-short
 npm ci
-npm run cinema
+npm run check
+npm run splice
 ```
 
-Open **out/cinema.mp4** for a 12-second, 1080 × 1920 film at 60 fps with generated stereo effects. For the visual Showreel editor, run `npm run desk` and open **out/desk.html**. See [Remotion licensing](https://www.remotion.dev/license).
+Open **out/splice.mp4** for a 10-second, 1080 × 1920 film at 60 fps with generated stereo effects. For the visual Showreel editor, run `npm run desk` and open **out/desk.html**. See [Remotion licensing](https://www.remotion.dev/license).
 
 For a text-free GPU loop, follow the [Alloy guide](examples/alloy/). It uses OpenGL 3.3 and Python.
 
@@ -140,7 +143,7 @@ nj-studio/
 │   ├── video/        # Subject matte helpers
 │   └── render_cli.py # CLI entry point
 ├── examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
-├── skills/           # 14 original NJ Studio agent skills
+├── skills/           # 15 original NJ Studio agent skills
 ├── assets/           # Local CC0 / licensed media (gitignored)
 ├── .github/          # CI workflow, issue & PR templates
 ├── CHANGELOG.md

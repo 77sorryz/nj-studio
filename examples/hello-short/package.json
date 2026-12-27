@@ -17,7 +17,8 @@
     "typescript": "5.7.3"
   },
   "scripts": {
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && node splice.test.cjs",
+    "splice": "remotion render splice.tsx Splice out/splice-raw.mp4 --muted && python splice.py && python verify.py out/splice.mp4 --frames 600 --sound",
     "studio": "remotion studio studio.tsx",
     "preview": "remotion still studio.tsx Launch out/launch.png --frame=55",
     "render": "remotion render studio.tsx Showreel out/reel.mp4 --muted",

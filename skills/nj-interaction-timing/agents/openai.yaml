@@ -1,0 +1,3 @@
+interface:
+  display_name: "NJ Interaction Timing"
+  short_description: "Match pointer hits to moving controls and sound cues"
