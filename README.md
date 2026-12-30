@@ -13,12 +13,12 @@
 [![CI](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhiljangid120/nj-studio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Skills](https://img.shields.io/badge/agent_skills-15-purple.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/agent_skills-16-purple.svg)](skills/README.md)
 [![Contributors](https://img.shields.io/github/contributors/nikhiljangid120/nj-studio?color=orange)](https://github.com/nikhiljangid120/nj-studio/graphs/contributors)
 [![Good First Issues](https://img.shields.io/github/issues/nikhiljangid120/nj-studio/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/nikhiljangid120/nj-studio/labels/good%20first%20issue)
 [![Discussions](https://img.shields.io/github/discussions/nikhiljangid120/nj-studio?color=informational)](https://github.com/nikhiljangid120/nj-studio/discussions)
 
-[Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Launch Kit](docs/viral-launch-kit.md) · [Acknowledgments](docs/ACKNOWLEDGMENTS.md)
 
 </div>
 
@@ -46,7 +46,7 @@ Use the same timing across animation, sound and captions.
 - **Broadcast audio pipeline** · TTS normalization, voice cleanup chain, micro-foley spotting, sidechain ducking, and two-pass EBU R128 mastering (`-14 LUFS`, `-1.5 dBTP`).
 - **Word-locked captions** · Aligns canonical ground-truth scripts to Whisper timestamps so spelling, numbers, and spacing stay crisp.
 - **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` -> browser-safe `.webm`/`.mp4` caching.
-- **15 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
+- **16 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
 
 ## Architecture
 
@@ -83,6 +83,7 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-particle-film`](skills/nj-particle-film/SKILL.md) | Particle lettering and camera choreography |
 | [`nj-transition-direction`](skills/nj-transition-direction/SKILL.md) | Choose and time camera cuts |
 | [nj-interaction-timing](skills/nj-interaction-timing/SKILL.md) | Coordinate cursor motion, camera transforms and sound |
+| [`nj-motion-direction`](skills/nj-motion-direction/SKILL.md) | Two-clock 60fps timing, 2-second mute test, caption test, and scene direction |
 
 ## Install in One Command
 
@@ -156,7 +157,7 @@ nj-studio/
 |   |-- video/        # Subject matte helpers
 |   `-- render_cli.py # CLI entry point
 |-- examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
-|-- skills/           # 15 original NJ Studio agent skills
+|-- skills/           # 16 NJ Studio agent skills
 |-- assets/           # Local CC0 / licensed media (gitignored)
 |-- .github/          # CI workflow, issue & PR templates
 |-- CHANGELOG.md
