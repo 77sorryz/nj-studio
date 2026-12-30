@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NJ Studio - 60fps Phrasing & Timing Sandbox</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #10141d;
+      --border: #202838;
+      --text: #f3f6fc;
+      --muted: #8b97ad;
+      --accent: #00e5ff;
+      --gold: #ffd43b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #112233 0%, var(--bg) 52%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .app {
+      width: min(860px, 100%);
+      display: grid;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .stage {
+      height: 300px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #050608;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.6) 100%);
+    }
+    .phrase {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 18px;
+      font-size: clamp(1.8rem, 4.4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      z-index: 1;
+    }
+    .word {
+      display: inline-block;
+      will-change: transform, opacity;
+      transition: none;
+    }
+    .hud {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #0a0d14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--accent); }
+    label { font-size: 0.85rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+    button {
+      background: var(--accent);
+      color: #021015;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.ghost {
+      background: #1a2130;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge {
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>NJ Studio - 60fps Phrasing &amp; Timing Sandbox</h1>
+        <div class="sub">Test word-by-word hooks, stagger, and silkyOut deceleration before rendering in Remotion.</div>
+      </div>
+      <span class="badge">Zero deps - Open locally</span>
+    </header>
+
+    <section class="stage">
+      <div class="hud">
+        <span id="frameLabel">Frame 0 / 150</span>
+        <span id="timeLabel">0.00s @ 60fps</span>
+      </div>
+      <div class="phrase" id="phrase"></div>
+    </section>
+
+    <section class="controls">
+      <div class="row">
+        <input id="textInput" type="text" value="One line becomes a finished film." aria-label="Hook sentence" />
+        <button id="playBtn">Play</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+      <div class="row">
+        <label>Scrub <input id="scrubber" type="range" min="0" max="150" value="0" /></label>
+        <label>Stagger (frames) <input id="stagger" type="range" min="2" max="16" value="7" /><span id="staggerVal">7</span></label>
+        <label><input id="accentLast" type="checkbox" checked /> Highlight last word</label>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FPS = 60;
+    const TOTAL = 150;
+    const phraseEl = document.getElementById('phrase');
+    const textInput = document.getElementById('textInput');
+    const scrubber = document.getElementById('scrubber');
+    const staggerInput = document.getElementById('stagger');
+    const staggerVal = document.getElementById('staggerVal');
+    const accentLast = document.getElementById('accentLast');
+    const frameLabel = document.getElementById('frameLabel');
+    const timeLabel = document.getElementById('timeLabel');
+    const playBtn = document.getElementById('playBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let frame = 0;
+    let playing = false;
+    let rafId = null;
+    let startTs = 0;
+    let startFrame = 0;
+
+    function silkyOut(t) {
+      const x = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - x, 4);
+    }
+
+    function words() {
+      return textInput.value.trim().split(/\s+/).filter(Boolean);
+    }
+
+    function renderWords() {
+      phraseEl.innerHTML = '';
+      words().forEach((w) => {
+        const s = document.createElement('span');
+        s.className = 'word';
+        s.textContent = w;
+        phraseEl.appendChild(s);
+      });
+      draw(frame);
+    }
+
+    function draw(f) {
+      frame = Math.max(0, Math.min(TOTAL, f));
+      scrubber.value = String(Math.round(frame));
+      frameLabel.textContent = `Frame ${Math.round(frame)} / ${TOTAL}`;
+      timeLabel.textContent = `${(frame / FPS).toFixed(2)}s @ ${FPS}fps`;
+
+      const nodes = phraseEl.querySelectorAll('.word');
+      const gap = Number(staggerInput.value);
+      const enterLen = 22;
+
+      nodes.forEach((el, idx) => {
+        const local = (frame - idx * gap) / enterLen;
+        const p = silkyOut(local);
+        const y = (1 - p) * 28;
+        const scale = 0.94 + p * 0.06;
+        el.style.opacity = String(Math.max(0, Math.min(1, local * 1.4)));
+        el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+        const isActive = frame >= idx * gap && frame < (idx + 1) * gap + 12;
+        const isHero = accentLast.checked && idx === nodes.length - 1 && p > 0.2;
+        el.style.color = isHero ? '#ffd43b' : isActive ? '#00e5ff' : '#f3f6fc';
+      });
+    }
+
+    function tick(ts) {
+      if (!playing) return;
+      const elapsed = (ts - startTs) / 1000;
+      const next = startFrame + elapsed * FPS;
+      if (next >= TOTAL) {
+        draw(TOTAL);
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      draw(next);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        playing = false;
+        playBtn.textContent = 'Play';
+        if (rafId) cancelAnimationFrame(rafId);
+        return;
+      }
+      if (frame >= TOTAL) frame = 0;
+      playing = true;
+      playBtn.textContent = 'Pause';
+      startTs = performance.now();
+      startFrame = frame;
+      rafId = requestAnimationFrame(tick);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = 'Play';
+      if (rafId) cancelAnimationFrame(rafId);
+      draw(0);
+    });
+
+    scrubber.addEventListener('input', () => {
+      playing = false;
+      playBtn.textContent = 'Play';
+      if (rafId) cancelAnimationFrame(rafId);
+      draw(Number(scrubber.value));
+    });
+
+    staggerInput.addEventListener('input', () => {
+      staggerVal.textContent = staggerInput.value;
+      draw(frame);
+    });
+
+    textInput.addEventListener('input', renderWords);
+    accentLast.addEventListener('change', () => draw(frame));
+
+    renderWords();
+    draw(60);
+  </script>
+</body>
+</html>
