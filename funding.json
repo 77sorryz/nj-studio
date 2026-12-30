@@ -47,7 +47,7 @@
         "guid": "accessible-rendering",
         "status": "active",
         "name": "Accessible captions and reproducible video builds",
-        "description": "One shared project budget across funding applications. USD 4,000 for Hindi, English and mixed-script caption fixtures with timing, line break and clipping checks. USD 3,500 for Windows and Linux render tests that compare selected frames, duration and audio cue timing against documented tolerances. USD 2,500 for contributor tooling, including a local setup checker, a minimal project template and a guide to reproducing failed renders. Planned public outputs include the fixtures, test commands, sample renders and an issue tracker linking failures to fixes. The goal is for a new contributor to reproduce a caption bug from a clean checkout without sharing private footage.",
+        "description": "One shared budget across applications. USD 4,000 for Hindi, English and mixed-script caption tests covering timing, line breaks and clipping. USD 3,500 for Windows and Linux render tests comparing frames, duration and audio cue timing. USD 2,500 for a setup checker, project template and troubleshooting guide. Publish the fixtures, test commands and sample renders so contributors can reproduce failures without sharing private footage.",
         "amount": 10000,
         "currency": "USD",
         "frequency": "one-time",
