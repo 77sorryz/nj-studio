@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nj-studio",
+  "version": "1.0.0",
+  "description": "15 MIT-licensed agent skills and Remotion/FFmpeg/Whisper tooling for vertical videos, motion graphics, product tours, timed stereo SFX, and word-aligned captions.",
+  "author": {
+    "name": "Nikhil Jangid",
+    "url": "https://github.com/nikhiljangid120"
+  },
+  "homepage": "https://github.com/nikhiljangid120/nj-studio",
+  "repository": "https://github.com/nikhiljangid120/nj-studio",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "remotion",
+    "ffmpeg",
+    "whisper",
+    "captions",
+    "shorts",
+    "sound-design",
+    "agent-skills",
+    "claude-code",
+    "codex"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NJ Studio",
+        "shortDescription": "Build vertical videos, motion graphics, and product tours from code.",
+        "longDescription": "Start from a script or brief. NJ Studio coordinates Remotion primitives, Three.js props, Playwright captures, Whisper word-aligned captions, and EBU R128 audio mastering into finished videos you can re-edit in code.",
+        "developerName": "Nikhil Jangid",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/nikhiljangid120/nj-studio",
+        "defaultPrompt": [
+          "Use NJ Studio to turn this 30-second script into a vertical Short with word-aligned captions and SFX.",
+          "Use NJ Studio to create a 12-second product launch demo from this feature.",
+          "Use NJ Studio to build a clean audio-mastered motion graphic reel."
+        ],
+        "brandColor": "#00E5FF"
+      }
+    }
+  }
+}
