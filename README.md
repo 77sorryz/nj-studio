@@ -18,7 +18,7 @@
 [![Good First Issues](https://img.shields.io/github/issues/nikhiljangid120/nj-studio/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/nikhiljangid120/nj-studio/labels/good%20first%20issue)
 [![Discussions](https://img.shields.io/github/discussions/nikhiljangid120/nj-studio?color=informational)](https://github.com/nikhiljangid120/nj-studio/discussions)
 
-[Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Launch Kit](docs/viral-launch-kit.md) · [Acknowledgments](docs/ACKNOWLEDGMENTS.md)
+[Quick Start](#quick-start) · [Architecture](#architecture) · [Agent Skills](#agent-skills) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Timing Sandbox](docs/phrasing-sandbox.html) · [Launch Kit](docs/viral-launch-kit.md) · [Acknowledgments](docs/ACKNOWLEDGMENTS.md)
 
 </div>
 
