@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nj-studio",
   "displayName": "NJ Studio",
-  "version": "1.0.0",
-  "description": "15 MIT-licensed agent skills and Remotion/FFmpeg/Whisper tooling for vertical videos, motion graphics, product tours, timed stereo SFX, and word-aligned captions.",
+  "version": "1.1.0",
+  "description": "16 MIT-licensed agent skills and Remotion/FFmpeg/Whisper tooling for vertical videos, motion graphics, product tours, timed stereo SFX, and word-aligned captions.",
   "author": {
     "name": "Nikhil Jangid",
     "url": "https://github.com/nikhiljangid120"
