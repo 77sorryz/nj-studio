@@ -45,7 +45,7 @@ Use the same timing across animation, sound and captions.
 - **Deterministic frame-driven motion** · Remotion primitives, camera null rigs, bezier/spring curves, and animated SVG trim paths.
 - **Broadcast audio pipeline** · TTS normalization, voice cleanup chain, micro-foley spotting, sidechain ducking, and two-pass EBU R128 mastering (`-14 LUFS`, `-1.5 dBTP`).
 - **Word-locked captions** · Aligns canonical ground-truth scripts to Whisper timestamps so spelling, numbers, and spacing stay crisp.
-- **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` â†’ browser-safe `.webm`/`.mp4` caching.
+- **Real web captures & codec bridge** · High-DPI Playwright captures plus automatic `.mov`/`.mkv` -> browser-safe `.webm`/`.mp4` caching.
 - **15 first-party agent skills** · Ready-to-use `SKILL.md` guides so coding agents can drive every subsystem cleanly.
 
 ## Architecture
@@ -71,10 +71,10 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-motion-primitives`](skills/nj-motion-primitives/SKILL.md) | Frame-driven Remotion primitives, `TrimPathSVG`, `aeCurves`, finishing passes |
 | [`nj-camera-rigs`](skills/nj-camera-rigs/SKILL.md) | Continuous multi-beat camera rigs, ambient drift, isolated shakes, aspect reframing |
 | [`nj-style-packs`](skills/nj-style-packs/SKILL.md) | Cohesive palettes, cleared Google Fonts, and `>= 4.5:1` contrast via tokens |
-| [`nj-storyboarding`](skills/nj-storyboarding/SKILL.md) | 2.5â€“5.0s beat pacing, layout rotation, schema validation, and blueprints |
+| [`nj-storyboarding`](skills/nj-storyboarding/SKILL.md) | 2.5-5.0s beat pacing, layout rotation, schema validation, and blueprints |
 | [`nj-shorts-hook`](skills/nj-shorts-hook/SKILL.md) | Frame-0 hooks, safe-zone discipline, and clean loopable endings |
 | [`nj-audio-mastering`](skills/nj-audio-mastering/SKILL.md) | TTS normalizer, voice cleanup, SFX spotting, ducking, `-14 LUFS` mastering |
-| [`nj-caption-aligner`](skills/nj-caption-aligner/SKILL.md) | Canonical script â†” Whisper alignment and `FloatingCaptions.tsx` hygiene |
+| [`nj-caption-aligner`](skills/nj-caption-aligner/SKILL.md) | Canonical script <-> Whisper alignment and `FloatingCaptions.tsx` hygiene |
 | [`nj-web-capture`](skills/nj-web-capture/SKILL.md) | Playwright captures, codec bridge, CC0 starter & SVGL icon fetchers |
 | [`nj-3d-props`](skills/nj-3d-props/SKILL.md) | Three.js documentary props, animated map timelines, `.glb` staging |
 | [`nj-render-qa`](skills/nj-render-qa/SKILL.md) | `render_cli.py` and sync, loudness, black-frame, and caption QA checklist |
@@ -83,6 +83,16 @@ Drop any folder from [`skills/`](skills/README.md) into your coding agent's skil
 | [`nj-particle-film`](skills/nj-particle-film/SKILL.md) | Particle lettering and camera choreography |
 | [`nj-transition-direction`](skills/nj-transition-direction/SKILL.md) | Choose and time camera cuts |
 | [nj-interaction-timing](skills/nj-interaction-timing/SKILL.md) | Coordinate cursor motion, camera transforms and sound |
+
+## Install in One Command
+
+Add all 15 NJ Studio agent skills to Claude Code, Codex, or any compatible coding agent:
+
+```sh
+npx skills add nikhiljangid120/nj-studio
+```
+
+Plugin manifests are included for both Claude Code (`.claude-plugin/`) and Codex (`.agents/plugins/`).
 
 ## Quick Start
 
@@ -98,7 +108,7 @@ npm run check
 npm run splice
 ```
 
-Open **out/splice.mp4** for a 10-second, 1080 Ã— 1920 film at 60 fps with generated stereo effects. For the visual Showreel editor, run `npm run desk` and open **out/desk.html**. See [Remotion licensing](https://www.remotion.dev/license).
+Open **out/splice.mp4** for a 10-second, 1080 x 1920 film at 60 fps with generated stereo effects. For the visual Showreel editor, run `npm run desk` and open **out/desk.html**. See [Remotion licensing](https://www.remotion.dev/license).
 
 For a text-free GPU loop, follow the [Alloy guide](examples/alloy/). It uses OpenGL 3.3 and Python.
 
@@ -127,34 +137,34 @@ NJ Studio ships **no** copyrighted editing packs, proprietary fonts, or licensed
 
 ```text
 nj-studio/
-â”œâ”€â”€ engine/
-â”‚   â”œâ”€â”€ 3d/           # Three.js documentary props
-â”‚   â”œâ”€â”€ assets/       # Web capture, codec bridge, CC0 & SVGL fetchers
-â”‚   â”œâ”€â”€ audio/        # Whisper, TTS normalizer, SFX spotting, EBU R128 mastering
-â”‚   â”œâ”€â”€ blueprints/   # Example storyboard timing blueprints
-â”‚   â”œâ”€â”€ camera/       # 3D null camera & continuous world rigs
-â”‚   â”œâ”€â”€ captions/     # Canonical script â†” Whisper aligner
-â”‚   â”œâ”€â”€ director/     # Camera presets, layout guard, choreography, tokens
-â”‚   â”œâ”€â”€ dist/         # Generated CSS/JSON design tokens
-â”‚   â”œâ”€â”€ media/        # Clip preparation helpers
-â”‚   â”œâ”€â”€ modules/      # Illustrated & 3D modules
-â”‚   â”œâ”€â”€ motion/       # After Effects-style easing curves
-â”‚   â”œâ”€â”€ post/         # Cinema compositor & film grain pass
-â”‚   â”œâ”€â”€ preprocess/   # Subject matting & velocity prep
-â”‚   â”œâ”€â”€ primitives/   # Core Remotion motion graphics & caption components
-â”‚   â”œâ”€â”€ v15/          # Map timeline, transitions, ambience FX
-â”‚   â”œâ”€â”€ video/        # Subject matte helpers
-â”‚   â””â”€â”€ render_cli.py # CLI entry point
-â”œâ”€â”€ examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
-â”œâ”€â”€ skills/           # 15 original NJ Studio agent skills
-â”œâ”€â”€ assets/           # Local CC0 / licensed media (gitignored)
-â”œâ”€â”€ .github/          # CI workflow, issue & PR templates
-â”œâ”€â”€ CHANGELOG.md
-â”œâ”€â”€ CONTRIBUTING.md
-â”œâ”€â”€ LICENSE           # MIT
-â”œâ”€â”€ ROADMAP.md
-â”œâ”€â”€ SECURITY.md
-â””â”€â”€ package.json
+|-- engine/
+|   |-- 3d/           # Three.js documentary props
+|   |-- assets/       # Web capture, codec bridge, CC0 & SVGL fetchers
+|   |-- audio/        # Whisper, TTS normalizer, SFX spotting, EBU R128 mastering
+|   |-- blueprints/   # Example storyboard timing blueprints
+|   |-- camera/       # 3D null camera & continuous world rigs
+|   |-- captions/     # Canonical script <-> Whisper aligner
+|   |-- director/     # Camera presets, layout guard, choreography, tokens
+|   |-- dist/         # Generated CSS/JSON design tokens
+|   |-- media/        # Clip preparation helpers
+|   |-- modules/      # Illustrated & 3D modules
+|   |-- motion/       # After Effects-style easing curves
+|   |-- post/         # Cinema compositor & film grain pass
+|   |-- preprocess/   # Subject matting & velocity prep
+|   |-- primitives/   # Core Remotion motion graphics & caption components
+|   |-- v15/          # Map timeline, transitions, ambience FX
+|   |-- video/        # Subject matte helpers
+|   `-- render_cli.py # CLI entry point
+|-- examples/         # Flyeng, Alloy, Cinema, Pulse, Presenter and Cut desk
+|-- skills/           # 15 original NJ Studio agent skills
+|-- assets/           # Local CC0 / licensed media (gitignored)
+|-- .github/          # CI workflow, issue & PR templates
+|-- CHANGELOG.md
+|-- CONTRIBUTING.md
+|-- LICENSE           # MIT
+|-- ROADMAP.md
+|-- SECURITY.md
+`-- package.json
 ```
 
 ## Contributing
@@ -164,3 +174,5 @@ Contributions are welcome! Check [`ROADMAP.md`](ROADMAP.md) for open `good first
 ## License
 
 Released under the [MIT License](LICENSE). Third-party dependencies retain their respective licenses.
+
+If NJ Studio saved you editing time, consider giving the repository a star!
