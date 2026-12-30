@@ -10,7 +10,7 @@
     {
       "name": "nj-studio",
       "source": "./",
-      "description": "15 MIT-licensed agent skills and Remotion/FFmpeg/Whisper tooling for vertical videos, motion graphics, product tours, timed stereo SFX, and word-aligned captions."
+      "description": "16 MIT-licensed agent skills and Remotion/FFmpeg/Whisper tooling for vertical videos, motion graphics, product tours, timed stereo SFX, and word-aligned captions."
     }
   ]
 }
