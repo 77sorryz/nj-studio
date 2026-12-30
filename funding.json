@@ -1,0 +1,60 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Nikhil Jangid",
+    "email": "nikhiljangid343@gmail.com",
+    "description": "I maintain NJ Studio from Jaipur, India. I build video examples, review contributions and document how to reproduce renders locally.",
+    "webpageUrl": {
+      "url": "https://github.com/nikhiljangid120"
+    }
+  },
+  "projects": [
+    {
+      "guid": "nj-studio",
+      "name": "NJ Studio",
+      "description": "NJ Studio is an MIT-licensed toolkit for creating vertical videos and interactive product tours with code. The examples combine frame-driven animation, word-aligned captions and timed sound. A contributor can render a ten-second example locally and review a specific frame when a caption, transition or sound cue drifts.",
+      "webpageUrl": {
+        "url": "https://github.com/nikhiljangid120/nj-studio#readme"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/nikhiljangid120/nj-studio"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "video",
+        "accessibility",
+        "developer-tools",
+        "animation",
+        "ffmpeg"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "description": "Please contact the maintainer by email to arrange payment privately."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "accessible-rendering",
+        "status": "active",
+        "name": "Accessible captions and reproducible video builds",
+        "description": "One shared project budget across funding applications. USD 4,000 for Hindi, English and mixed-script caption fixtures with timing, line break and clipping checks. USD 3,500 for Windows and Linux render tests that compare selected frames, duration and audio cue timing against documented tolerances. USD 2,500 for contributor tooling, including a local setup checker, a minimal project template and a guide to reproducing failed renders. Planned public outputs include the fixtures, test commands, sample renders and an issue tracker linking failures to fixes. The goal is for a new contributor to reproduce a caption bug from a clean checkout without sharing private footage.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}
